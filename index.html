@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Site Removed</title>
+</head>
+<body>
+  <h1>This site has been removed.</h1>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(reg => reg.unregister());
+      });
+
+      caches.keys().then(names => {
+        names.forEach(name => caches.delete(name));
+      });
+    }
+  </script>
+</body>
+</html>
